@@ -1,0 +1,29 @@
+[package]
+name = "matcha"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+gpui-kit = { version = "1.1.0", features = ["driver"] }
+smol = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Menu-bar status badge and popover (NSStatusItem/NSPopover): the same objc2
+# crates GPUI's macOS driver uses, pinned to the versions already in the
+# lockfile.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-core-foundation = "0.3.2"
+objc2-foundation = { version = "0.3.2", features = ["NSString", "NSData"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSStatusBar", "NSStatusItem", "NSStatusBarButton", "NSButton", "NSButtonCell", "NSImage", "NSApplication", "NSAppearance", "NSPopover", "NSViewController", "NSTextField", "NSControl", "NSView", "NSResponder", "objc2-core-foundation"] }
+
+# Speed up the running app during development without making our own code slower to compile.
+[profile.dev.package]
+gpui-base = { opt-level = 3 }
+gpui-component = { opt-level = 3 }
+gpui-kit = { opt-level = 3 }
+gpui-kit-assets = { opt-level = 3 }
+core-text = { opt-level = 3 }
+taffy = { opt-level = 3 }
